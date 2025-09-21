@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>rdcemine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        
+        :root {
+            --color-primary: #33412f;
+            --color-secondary: #132214;
+            --color-background: rgb(247, 244, 238);
+            --color-card-background: rgb(240, 238, 232);
+            --color-text: #25292594;
+            --color-accent: #132214;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.5;
+            max-width: 1920px;
+            margin: 0 auto;
+
+        }
+
+        h1, h2, h3 {
+            font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            color: var(--color-primary);
+        }
+
+        .container {
+            width: 100%;
+            padding: 2rem;
+        }
+
+        header {
+            background-color: var(--color-background);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            z-index: 10;
+        }
+
+        nav label {
+            cursor: pointer;
+            position: relative;
+            padding: 0.5rem 1rem;
+            transition: color 0.3s;
+        }
+
+        nav label:hover {
+            color: var(--color-accent);
+        }
+
+        .page-radio {
+            display: none;
+        }
+
+        #radio-HOME:checked ~ header nav label[for="radio-HOME"],
+        #radio-ME:checked ~ header nav label[for="radio-ME"],
+        #radio-PANDAS:checked ~ header nav label[for="radio-PANDAS"],
+        #radio-MUSIC:checked ~ header nav label[for="radio-MUSIC"],
+        #radio-BABIES:checked ~ header nav label[for="radio-BABIES"] {
+            color: var(--color-accent);
+        }
+        
+        #radio-HOME:checked ~ header nav label[for="radio-HOME"]::after,
+        #radio-ME:checked ~ header nav label[for="radio-ME"]::after,
+        #radio-PANDAS:checked ~ header nav label[for="radio-PANDAS"]::after,
+        #radio-MUSIC:checked ~ header nav label[for="radio-MUSIC"]::after,
+        #radio-BABIES:checked ~ header nav label[for="radio-BABIES"]::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 3px;
+            background-color: var(--color-accent);
+            border-radius: 9999px;
+            animation: growUnderline 0.3s forwards;
+        }
+        
+        @keyframes growUnderline {
+            from { width: 0; }
+            to { width: 60%; }
+        }
+
+    
+        .content-page {
+            display: none;
+            min-height: calc(100vh - 8rem); 
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        #radio-HOME:checked ~ main #HOME,
+        #radio-ME:checked ~ main #ME,
+        #radio-PANDAS:checked ~ main #PANDAS,
+        #radio-MUSIC:checked ~ main #MUSIC,
+        #radio-BABIES:checked ~ main #BABIES {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background-color: var(--color-card-background);
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+       
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 0.75rem;
+            object-fit: cover;
+        }
+
+    
+        .btn {
+            background-color: var(--color-primary);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            font-weight: 500;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .separator {
+            width: 100px;
+            height: 3px;
+            background-color: var(--color-secondary);
+            margin: 2rem auto;
+            border-radius: 9999px;
+        }
+
+    </style>
+</head>
+<body class="antialiased">
+
+
+    <input type="radio" name="page-selector" id="radio-HOME" class="page-radio" checked>
+    <input type="radio" name="page-selector" id="radio-ME" class="page-radio">
+    <input type="radio" name="page-selector" id="radio-PANDAS" class="page-radio">
+    <input type="radio" name="page-selector" id="radio-MUSIC" class="page-radio">
+    <input type="radio" name="page-selector" id="radio-BABIES" class="page-radio">
+
+    <header class="sticky top-0 p-6 flex justify-between items-center z-10">
+        <div class="text-3xl font-bold font-serif text-gray-800">
+            <span class="text-secondary"> 𓆝 𓆟 𓆞 </div>
+        <nav class="flex space-x-6 text-lg font-medium">
+            
+            <label for="radio-HOME" class="nav-link" data-page="HOME">•ᴗ•</label>
+            <label for="radio-ME" class="nav-link" data-page="ME">𖠋</label>
+            <label for="radio-PANDAS" class="nav-link" data-page="PANDAS">ʕ•ᴥ•ʔ</label>
+            <label for="radio-MUSIC" class="nav-link" data-page="MUSIC">♪♪♪</label>
+            <label for="radio-BABIES" class="nav-link" data-page="BABIES">˒ᯓ𖤐˓</label>
+        </nav>
+    </header>
+
+    <main class="container mx-auto max-w-7xl">
+
+        <!--honme -->
+        <section id="HOME" class="content-page">
+            <div class="p-8 md:p-16 text-center">
+                <h1 class="text-5xl md:text-7xl font-bold mb-4 leading-tight">꒰ welcome! ꒱</h1>
+                <p class="text-xl md:text-2xl text-black-700 max-w-4xl mx-auto">
+                 ⋆｡𖦹 top 3 interests: °⭒˚｡⋆ </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card p-6 flex flex-col items-center text-center">
+                    <img src="https://i.pinimg.com/1200x/18/94/84/1894848b84bbe94572bdabfecb92640e.jpg" alt="Baby pandaa" class="mb-4">
+                    <h2 class="text-2xl font-bold mb-2">ʕ˚ᴥ˚ʔ</h2>
+                    <p class="text-black-700">Pandas</p>
+                </div>
+                <div class="card p-6 flex flex-col items-center text-center">
+                    <img src="https://i.pinimg.com/736x/93/8a/c0/938ac035e4f592b2aec66edf9fc530df.jpg" alt="listening to music" class="mb-4">
+                    <h2 class="text-2xl font-bold mb-2">♪♪♪</h2>
+                    <p class="text-black-700">Music-Taste</p>
+                </div>
+                <div class="card p-6 flex flex-col items-center text-center">
+                    <img src="https://i.pinimg.com/736x/51/8a/36/518a36d14b30c40080d6cddaf0698214.jpg" alt="books and mangas " class="mb-4">
+                    <h2 class="text-2xl font-bold mb-2">˒ᯓ𖤐˓</h2>
+                    <p class="text-black-700">Mangas/Books</p>
+                </div>
+            </div>
+        </section>
+
+        <!--about me-->
+        <section id="ME" class="content-page">
+            <div class="p-8 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4">𖠋- About Ria</h1>
+                <div class="flex flex-col md:flex-row items-center md:items-start md:space-x-8 mt-10">
+                    <img src="https://i.pinimg.com/1200x/23/fe/80/23fe8020cbbdf17d0398591eb9b1139b.jpg" alt="mee!" class="rounded-xl w-full md:w-1/2">
+                    <div class="text-left max-w-2xl">
+                        <p class="text-lg text-white-700 mb-4">
+                        Helloeeee!!! As you know, my nickname is Ria! Full name Ria Li D. Cemine. I am 14 years old, and my birthday is on June 11!
+                        fun fact about my birthday, I have this favorite youtuber that goes by the name "Flamingo" that has the same birthday as me.
+                        I only found out about this awhile after watching him so I was really excited to find out we had the same birthday! Moving on, I have
+                        1 sibling and 3 dogs, my dogs names are Milo, Ace and Kitkat. Fun fact about me is that I LOVE Pandas! Most of the time when I am
+                        asked to design stuff, or to pick a topic for a presentation, I mostly use Pandas as my topic.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--pandas-->
+        <section id="PANDAS" class="content-page">
+            <div class="p-8">
+                <h1 class="text-4xl md:text-6xl font-bold mb-8 text-center">ʕ•ᴥ•ʔ- Pandass!</h1>
+                <div class="flex flex-col md:flex-row space-y-8 md:space-y-0 md:space-x-8 items-center md:items-start">
+                    <img src="https://i.pinimg.com/736x/dc/b6/28/dcb62855375bf05e5ce49ad1101dc313.jpg" alt="cutie panda" class="rounded-xl w-full md:w-1/2">
+                    <div class="md:w-1/2">
+                        <h2 class="text-3xl font-bold mb-4">CUTEST creatures on earth! •ᴗ•</h2>
+                        <p class="text-lg text-black-700 mb-4">
+                            Giant Pandas!
+                        </p>
+                        <p class="text-lg text-white-700">
+                            They’re big, fluffy bears that live mostly in China and love eating bamboo, and that’s basically all they eat! 
+                            Even though they’re technically carnivores, they spend most of their day munching on plants and just chilling.. ʕ•ᴥ•ʔ.  
+                            They have these super cute black and white markings that make them look like giant stuffed animals. 
+                            Pandas are also really special because they’re endangered :c , and a lot of people are working hard to protect them and their habitats!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--msuictaste-->
+        <section id="MUSIC" class="content-page">
+            <div class="p-8">
+                <h1 class="text-4xl md:text-6xl font-bold mb-8 text-center">My favorite artist? •ᴗ•</h1>
+                <div class="flex flex-col md:flex-row space-y-8 md:space-y-0 md:space-x-8 items-center md:items-start">
+                    <div class="md:w-1/2">
+                        <h2 class="text-3xl font-bold mb-4">W2E</h2>
+                        <p class="text-lg text-white-700 mb-4">
+                            Wave to earth
+                        </p>
+                        <p class="text-lg text-white-700">
+                            W2e is one of my favorite bands! 
+                            They have this mix of rock, pop, and electronic sounds that makes their music super unique. 
+                            The band members are all really talented, each one brings something special, whether it’s the vocals, guitar, or beats. 
+                            Their style is also really bold and creative, and they always do something different with each release.
+                        </p>
+                    </div>
+                    <img src="https://i.pinimg.com/736x/4b/5a/d0/4b5ad0173199f5d9771a968987e17e29.jpg" alt="w2e" class="rounded-full">
+                </div>
+                <div class="separator"></div>
+                <div class="flex flex-col md:flex-row-reverse space-y-8 md:space-y-0 md:space-x-reverse md:space-x-8 mt-8 items-center md:items-start">
+                </div>
+        </section>
+
+        <!-- reading-->
+        <section id="BABIES" class="content-page">
+            <div class="p-8">
+                <h1 class="text-4xl md:text-6xl font-bold mb-8 text-center">˒ᯓ𖤐˓- What I love reading !</h1>
+                <div class="flex flex-col md:flex-row space-y-8 md:space-y-0 md:space-x-8 items-center md:items-start">
+                    <img src="https://i.pinimg.com/736x/9b/b2/6f/9bb26fa17c2876dc2aea3c922fae6181.jpg" alt="tshd" class="rounded-xl w-full md:w-1/2">
+                    <div class="md:w-1/2">
+                        <h2 class="text-3xl font-bold mb-4">•ᴗ• Fav manga(s)/book(s): </h2>
+                        <p class="text-lg text-black-700 mb-4">
+                        The Summer Hikaru Died (TSHD)! :
+                        </p>
+                        <p class="text-lg text-white-700">
+                            - The Summer Hikaru Died is one of the most cutest manga I’ve ever read!
+                             It’s about two boys, Yoshiki and Hikaru, but something creepy and supernatural happens, Hikaru isn’t really Hikaru anymore. :o
+                             The story mixes horror, mystery, and deep emotions in a way that totally pulls you in!
+                             The art is super detailed and eerie (My favorite part about the manga), and it fits the mood perfectly. 
+                             It’s not just scary though, it’s also really emotional and makes you think about identity, friendship,
+                             and what it means to hold on to someone you’ve lost.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+</main>
+</body>
+</html>
